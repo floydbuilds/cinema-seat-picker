@@ -1,121 +1,94 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
+import Seat from './Seat.jsx'
+import { BackIcon, CinemaScreen, CrossIcon, Rain, TickIcon } from './icons.jsx'
+import { pickedSeats, seatNumbers, soldSeats, tiers } from './seats.js'
+
+function getStatus(id) {
+  if (soldSeats.includes(id)) return 'sold'
+  if (pickedSeats.includes(id)) return 'picked'
+  return 'free'
+}
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+    <div className="page">
+      <header className="header">
+        <Rain />
+        <button type="button" className="back-button" aria-label="Back">
+          <BackIcon />
         </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <div>
+          <h1 className="film">The Last Monsoon</h1>
+          <p className="showtime">Today, 7:30 PM, Screen 2</p>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <main className="hall">
+        <div className="cinema-screen">
+          <CinemaScreen />
+          <span className="cinema-screen-label">Screen</span>
+        </div>
+
+        <div className="tiers">
+          {tiers.map((tier) => (
+            <section className="tier" key={tier.name}>
+              <h2 className="tier-heading">
+                {tier.name} · ₹{tier.price}
+              </h2>
+              {tier.rows.map((row) => (
+                <div className="row" key={row}>
+                  <span className="row-letter">{row}</span>
+                  {seatNumbers.map((number) => (
+                    <Seat
+                      key={number}
+                      id={row + number}
+                      number={number}
+                      tier={tier.name}
+                      price={tier.price}
+                      status={getStatus(row + number)}
+                    />
+                  ))}
+                </div>
+              ))}
+            </section>
+          ))}
+        </div>
+
+        <ul className="legend">
+          <li>
+            <span className="key seat-free" />
+            <span className="nudge">Free</span>
+          </li>
+          <li>
+            <span className="key seat-picked">
+              <TickIcon />
+            </span>
+            <span className="nudge">Yours</span>
+          </li>
+          <li>
+            <span className="key seat-sold">
+              <CrossIcon />
+            </span>
+            <span className="nudge">Sold</span>
+          </li>
+        </ul>
+      </main>
+
+      {/* The words and prices below are typed in by hand for now.
+          On Wednesday I replace them with values worked out from pickedSeats. */}
+      <footer className="bar">
+        <p className="bar-seats">
+          <strong>2 seats</strong>, B4, B5
+        </p>
+        <p className="bar-prices">2 × ₹240</p>
+        <div className="bar-pay">
+          <p className="total">₹480</p>
+          <button type="button" className="pay-button">
+            Pay
+          </button>
+        </div>
+      </footer>
+    </div>
   )
 }
 

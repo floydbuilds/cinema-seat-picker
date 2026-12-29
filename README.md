@@ -2,7 +2,7 @@
 
 A seat picker for a cinema booking app, designed for phones. People can pick up to 6 seats, see the total as they go, and always tell a free seat from a sold one.
 
-**Status:** the spec, design and tests are ready. The app is still the starter page.
+**Status:** the seat picker shows as a static page, with two seats picked. Tapping seats doesn't work yet.
 
 ## Run it
 
@@ -19,9 +19,12 @@ Then open http://localhost:5173. On Windows PowerShell, use `npm.cmd` if `npm` i
 | --- | --- |
 | `index.html` | The first page the browser opens. It has an empty box called root and a line that loads `main.jsx`. |
 | `src/main.jsx` | Starts React and puts App inside the root box. |
-| `src/App.jsx` | Holds what people see on the page, such as the heading and the button. |
-| `src/index.css` | Turns Tailwind on and holds styles for the whole app, such as colours. |
-| `src/App.css` | Holds styles for the parts inside `App.jsx`, such as the click button. |
+| `src/App.jsx` | Holds what people see on the page: the film name, the seats and the bar with the total. |
+| `src/seats.js` | Holds the lists the page is drawn from: price tiers, sold seats and picked seats. |
+| `src/Seat.jsx` | Draws one seat as free, picked or sold. |
+| `src/icons.jsx` | Holds the drawings, such as the tick, the cross and the rain. |
+| `src/index.css` | Turns Tailwind on and holds my design's variables, such as colours and sizes. |
+| `src/App.css` | Holds styles for each part of the page, such as the seats and the bar. |
 | `package.json` | Lists the tools the project needs and the commands I can run, such as dev. |
 | `vite.config.js` | Holds the settings for Vite, and adds React and Tailwind to it. |
 | `.gitignore` | Tells Git which files to leave out, such as `node_modules`. |

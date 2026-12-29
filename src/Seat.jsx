@@ -1,0 +1,26 @@
+import { CrossIcon, TickIcon } from './icons.jsx'
+
+// One seat. `status` is 'free', 'picked' or 'sold'.
+function Seat({ id, number, tier, price, status }) {
+  return (
+    <button
+      type="button"
+      className={`seat seat-${status}`}
+      style={{ gridColumn: number <= 4 ? number + 1 : number + 2 }}
+      disabled={status === 'sold'}
+      aria-pressed={status === 'sold' ? undefined : status === 'picked'}
+      aria-label={`Seat ${id}, ${tier}, ₹${price}, ${status}`}
+    >
+      {status === 'free' && <span className="nudge">{number}</span>}
+      {status === 'picked' && (
+        <>
+          <TickIcon />
+          <span>{id}</span>
+        </>
+      )}
+      {status === 'sold' && <CrossIcon />}
+    </button>
+  )
+}
+
+export default Seat

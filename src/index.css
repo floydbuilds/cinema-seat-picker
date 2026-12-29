@@ -1,113 +1,67 @@
 @import "tailwindcss";
 
+/* My design's variables. Change a value here and it changes everywhere. */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* Colours */
+  --color-page: #e8eeeb;
+  --color-text: #14201f;
+  --color-text-muted: #4a5a58;
+  --color-teal: #0f4f4f;
+  --color-marigold: #f2a71b;
+  --color-line: #b7c6c2;
+  --color-screen-glow: #fff4d2;
+  --color-rain: #6f9592;
+  --color-seat-free: #ffffff;
+  --color-seat-sold: #cbd5d1;
+  --color-on-bar: #ffffff;
+  --color-bar-rule: #4f8381;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Spacing */
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --seat-gap: 4px;
+  --aisle-width: 18px;
+  --row-gap: 16px;
+  --tier-gap: 24px;
+  --tier-label-gap: 12px;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Sizes */
+  --page-width: 390px;
+  --seat-size: 36px;
+  --row-letter-width: 24px;
+  --header-height: 92px;
+  --cinema-screen-height: 64px;
+  --bar-height: 136px;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  /* Corners: seats are shaped like chairs */
+  --radius-seat: 11px 11px 4px 4px;
+  --radius-key: 6px 6px 2px 2px;
+  --radius-button: 6px;
+
+  /* Text */
+  --font-display: "Yatra One", serif;
+  --font-body: Hind, system-ui, sans-serif;
+  --text-label: 12px;
+  --text-small: 14px;
+  --text-body: 16px;
+  --text-title: 24px;
+  --text-total: 36px;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Phones narrower than 390px: tighten the sides, keep seats full size */
+@media (max-width: 389px) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+    --row-letter-width: 12px;
+    --aisle-width: 10px;
   }
 }
 
 body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
 }
