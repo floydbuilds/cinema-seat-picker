@@ -14,4 +14,4 @@ export const soldSeats = [
 ]
 
 // The seats that are already picked when the page opens.
-export const pickedSeats = ['B4', 'B5']
+export const pickedSeats = []
