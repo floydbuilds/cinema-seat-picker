@@ -313,3 +313,30 @@ svg {
   position: relative;
   top: 1.5px;
 }
+
+/* ---------- Laptops: seats on the left, ticket on the right ---------- */
+
+@media (min-width: 1024px) {
+  .page {
+    display: grid;
+    grid-template-columns: auto 320px;
+    column-gap: 48px;
+    justify-content: center;
+    align-content: start;
+    max-width: none;
+  }
+
+  .header {
+    grid-column: 1 / 3;
+    padding: 0;
+  }
+
+  .bar {
+    top: 24px;
+    bottom: auto;
+    align-self: start;
+    height: auto;
+    margin-top: var(--cinema-screen-height);
+    padding: var(--space-5);
+  }
+}

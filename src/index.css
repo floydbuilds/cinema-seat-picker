@@ -65,3 +65,19 @@ body {
   font-size: var(--text-body);
   font-variant-numeric: tabular-nums;
 }
+
+/* Short phones: tighten the rows so the key fits above the bar */
+@media (max-height: 760px) {
+  :root {
+    --row-gap: 12px;
+    --tier-gap: 18px;
+  }
+}
+
+/* Tablets and wider: bigger seats */
+@media (min-width: 768px) {
+  :root {
+    --seat-size: 44px;
+    --page-width: 454px;
+  }
+}
