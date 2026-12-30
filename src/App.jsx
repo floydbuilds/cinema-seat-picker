@@ -1,15 +1,28 @@
+import { useState } from 'react'
 import './App.css'
 import Seat from './Seat.jsx'
 import { BackIcon, CinemaScreen, CrossIcon, Rain, TickIcon } from './icons.jsx'
 import { pickedSeats, seatNumbers, soldSeats, tiers } from './seats.js'
 
-function getStatus(id) {
-  if (soldSeats.includes(id)) return 'sold'
-  if (pickedSeats.includes(id)) return 'picked'
-  return 'free'
-}
-
 function App() {
+  // The seats that are picked right now, such as ['B4', 'B5']
+  const [picked, setPicked] = useState(pickedSeats)
+
+  function getStatus(id) {
+    if (soldSeats.includes(id)) return 'sold'
+    if (picked.includes(id)) return 'picked'
+    return 'free'
+  }
+
+  // Tap a free seat to pick it. Tap it again to undo.
+  function toggleSeat(id) {
+    if (picked.includes(id)) {
+      setPicked(picked.filter((seat) => seat !== id))
+    } else {
+      setPicked([...picked, id])
+    }
+  }
+
   return (
     <div className="page">
       <header className="header">
@@ -46,6 +59,7 @@ function App() {
                       tier={tier.name}
                       price={tier.price}
                       status={getStatus(row + number)}
+                      onTap={toggleSeat}
                     />
                   ))}
                 </div>
@@ -75,7 +89,7 @@ function App() {
       </main>
 
       {/* The words and prices below are typed in by hand for now.
-          On Wednesday I replace them with values worked out from pickedSeats. */}
+          On Wednesday I replace them with values worked out from picked. */}
       <footer className="bar">
         <p className="bar-seats">
           <strong>2 seats</strong>, B4, B5

@@ -13,5 +13,5 @@ export const soldSeats = [
   'A3', 'A4', 'A7', 'B1', 'C1', 'C6', 'D5', 'E3', 'E7', 'F1', 'F8',
 ]
 
-// Fixed for now. On Wednesday, tapping a seat will change this list.
+// The seats that are already picked when the page opens.
 export const pickedSeats = ['B4', 'B5']

@@ -1,13 +1,14 @@
 import { CrossIcon, TickIcon } from './icons.jsx'
 
 // One seat. `status` is 'free', 'picked' or 'sold'.
-function Seat({ id, number, tier, price, status }) {
+function Seat({ id, number, tier, price, status, onTap }) {
   return (
     <button
       type="button"
       className={`seat seat-${status}`}
       style={{ gridColumn: number <= 4 ? number + 1 : number + 2 }}
       disabled={status === 'sold'}
+      onClick={() => onTap(id)}
       aria-pressed={status === 'sold' ? undefined : status === 'picked'}
       aria-label={`Seat ${id}, ${tier}, ₹${price}, ${status}`}
     >
