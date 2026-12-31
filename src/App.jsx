@@ -86,12 +86,14 @@ for (const tier of tiers) {
         <div className="tiers">
           {tiers.map((tier) => (
             <section className="tier" key={tier.name}>
-              <h2 className="tier-heading">
+              <h2 className="tier-heading" id={`tier-${tier.name}`}>
                 {tier.name} · ₹{tier.price}
               </h2>
+              {/* The roles tell a screen reader that this is a grid of seats */}
+              <div className="tier-rows" role="grid" aria-labelledby={`tier-${tier.name}`}>
               {tier.rows.map((row) => (
-                <div className="row" key={row}>
-                  <span className="row-letter">{row}</span>
+                <div className="row" role="row" key={row}>
+                  <span className="row-letter" role="rowheader">{row}</span>
                   {seatNumbers.map((number) => (
                     <Seat
                       key={number}
@@ -108,6 +110,7 @@ for (const tier of tiers) {
                   ))}
                 </div>
               ))}
+              </div>
             </section>
           ))}
         </div>
@@ -140,6 +143,8 @@ for (const tier of tiers) {
     </p>
   )}
 </div>
+        {/* A screen reader reads this out each time it changes */}
+        <div role="status">
         {picked.length === 0 ? (
   <>
     <p className="bar-seats">Pick a seat to start</p>
@@ -154,8 +159,9 @@ for (const tier of tiers) {
     <p className="bar-prices">{prices.join(" + ")}</p>
   </>
 )}
+        </div>
         <div className="bar-pay">
-          <p className="total">₹{total.toLocaleString("en-IN")}</p>
+          <p className="total" role="status"><span className="sr-only">Total </span>₹{total.toLocaleString("en-IN")}</p>
           {booked ? (
             <p className="bar-prices">No money was taken</p>
           ) : (

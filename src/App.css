@@ -77,7 +77,8 @@
   gap: var(--tier-gap);
 }
 
-.tier {
+.tier,
+.tier-rows {
   display: flex;
   flex-direction: column;
   gap: var(--row-gap);

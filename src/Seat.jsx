@@ -5,6 +5,7 @@ function Seat({ id, number, tier, price, status, onTap, canTab, onMove, onFocusS
   return (
     <button
       type="button"
+      role="gridcell"
       className={`seat seat-${status}`}
       style={{ gridColumn: number <= 4 ? number + 1 : number + 2 }}
       aria-disabled={status === 'sold'}
@@ -13,7 +14,7 @@ function Seat({ id, number, tier, price, status, onTap, canTab, onMove, onFocusS
       tabIndex={canTab ? 0 : -1}
       onKeyDown={(event) => onMove(event, id)}
       onFocus={() => onFocusSeat(id)}
-      aria-pressed={status === 'sold' ? undefined : status === 'picked'}
+      aria-selected={status === 'sold' ? undefined : status === 'picked'}
       aria-label={`Seat ${id}, ${tier}, ₹${price}, ${status}`}
     >
       {status === 'free' && <span className="nudge">{number}</span>}
