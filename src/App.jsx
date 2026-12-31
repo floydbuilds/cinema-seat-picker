@@ -9,6 +9,8 @@ function App() {
   const [picked, setPicked] = useState(pickedSeats)
   // The seat someone tapped when 6 were already picked, such as 'C7'
 const [limitSeat, setLimitSeat] = useState(null)
+  // The seat the keyboard is on
+  const [focusSeat, setFocusSeat] = useState('A1')
 
   function getStatus(id) {
     if (soldSeats.includes(id)) return 'sold'
@@ -17,8 +19,27 @@ const [limitSeat, setLimitSeat] = useState(null)
     return 'free'
   }
 
+  // Arrow keys move from seat to seat
+  function moveFocus(event, id) {
+    if (!event.key.startsWith('Arrow')) return
+    event.preventDefault()
+
+    const rows = ['A', 'B', 'C', 'D', 'E', 'F']
+    let row = rows.indexOf(id[0])
+    let number = Number(id[1])
+
+    if (event.key === 'ArrowRight') number = number + 1
+    if (event.key === 'ArrowLeft') number = number - 1
+    if (event.key === 'ArrowDown') row = row + 1
+    if (event.key === 'ArrowUp') row = row - 1
+
+    const nextSeat = document.getElementById(rows[row] + number)
+    if (nextSeat) nextSeat.focus()
+  }
+
   // Tap a free seat to pick it. Tap it again to undo.
   function toggleSeat(id) {
+    if (soldSeats.includes(id)) return
   if (picked.includes(id)) {
     setPicked(picked.filter((seat) => seat !== id))
     setLimitSeat(null)
@@ -72,6 +93,9 @@ for (const tier of tiers) {
                       price={tier.price}
                       status={getStatus(row + number)}
                       onTap={toggleSeat}
+                      canTab={focusSeat === row + number}
+                      onMove={moveFocus}
+                      onFocusSeat={setFocusSeat}
                     />
                   ))}
                 </div>

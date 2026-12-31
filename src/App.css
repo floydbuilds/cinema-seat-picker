@@ -138,6 +138,8 @@
   font-size: var(--text-small);
   font-weight: 600;
   line-height: 1;
+  /* Keeps a seat clear of the bar when the arrow keys scroll to it */
+  scroll-margin-bottom: calc(var(--bar-height) + var(--space-4));
 }
 
 /* An invisible, larger area around each seat, so a thumb can hit it */
@@ -150,6 +152,11 @@
 .seat:focus-visible {
   outline: 2px solid var(--color-text);
   outline-offset: 1px;
+}
+
+.pay-button:focus-visible {
+  outline: 3px solid var(--color-on-bar);
+  outline-offset: 3px;
 }
 
 /* These three are shared by the seats and the legend */
