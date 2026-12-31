@@ -235,6 +235,11 @@
   line-height: 24px;
 }
 
+/* The booked message takes focus, but it isn't a button, so it needs no ring */
+.bar-seats:focus {
+  outline: none;
+}
+
 .bar-prices {
   font-size: var(--text-small);
   line-height: 22px;

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import Seat from './Seat.jsx'
 import { BackIcon, CinemaScreen, CrossIcon, Rain, TickIcon } from './icons.jsx'
@@ -11,6 +11,14 @@ function App() {
 const [limitSeat, setLimitSeat] = useState(null)
   // The seat the keyboard is on
   const [focusSeat, setFocusSeat] = useState('A1')
+  // Turns true when someone presses Pay
+  const [booked, setBooked] = useState(false)
+  const bookedMessage = useRef(null)
+
+  // Pay disappears after a booking, so move the keyboard to the message
+  useEffect(() => {
+    if (booked) bookedMessage.current.focus()
+  }, [booked])
 
   function getStatus(id) {
     if (soldSeats.includes(id)) return 'sold'
@@ -39,7 +47,7 @@ const [limitSeat, setLimitSeat] = useState(null)
 
   // Tap a free seat to pick it. Tap it again to undo.
   function toggleSeat(id) {
-    if (soldSeats.includes(id)) return
+    if (booked || soldSeats.includes(id)) return
   if (picked.includes(id)) {
     setPicked(picked.filter((seat) => seat !== id))
     setLimitSeat(null)
@@ -139,7 +147,8 @@ for (const tier of tiers) {
   </>
 ) : (
   <>
-    <p className="bar-seats">
+    <p className="bar-seats" ref={bookedMessage} tabIndex={-1}>
+      {booked && <strong>Booked: </strong>}
       <strong>{picked.length} {picked.length === 1 ? "seat" : "seats"}</strong>, {picked.join(", ")}
     </p>
     <p className="bar-prices">{prices.join(" + ")}</p>
@@ -147,10 +156,21 @@ for (const tier of tiers) {
 )}
         <div className="bar-pay">
           <p className="total">₹{total.toLocaleString("en-IN")}</p>
-          <button type="button" className="pay-button"
-          disabled={picked.length === 0}>
-            Pay
-          </button>
+          {booked ? (
+            <p className="bar-prices">No money was taken</p>
+          ) : (
+            <button
+              type="button"
+              className="pay-button"
+              disabled={picked.length === 0}
+              onClick={() => {
+                setLimitSeat(null)
+                setBooked(true)
+              }}
+            >
+              Pay
+            </button>
+          )}
         </div>
       </footer>
     </div>

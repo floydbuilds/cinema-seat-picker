@@ -2,7 +2,7 @@
 
 A seat picker for a cinema booking app, designed for phones. People can pick up to 6 seats, see the total as they go, and always tell a free seat from a sold one.
 
-**Status:** tapping a seat picks it, and tapping it again undoes that. The bar shows the picked seats and the total, and a seventh seat shows the limit message.
+**Status:** tapping a seat picks it, and tapping it again undoes that. The bar shows the picked seats and the total, and a seventh seat shows the limit message. The arrow keys move between seats, and Pay finishes a practice booking without taking any money.
 
 ## Run it
 
