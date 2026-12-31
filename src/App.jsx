@@ -100,8 +100,6 @@ for (const tier of tiers) {
         </ul>
       </main>
 
-      {/* The words and prices below are typed in by hand for now.
-          On Wednesday I replace them with values worked out from picked. */}
       <footer className="bar">
       <div role="status">
   {limitSeat && (
