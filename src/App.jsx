@@ -7,22 +7,34 @@ import { pickedSeats, seatNumbers, soldSeats, tiers } from './seats.js'
 function App() {
   // The seats that are picked right now, such as ['B4', 'B5']
   const [picked, setPicked] = useState(pickedSeats)
+  // The seat someone tapped when 6 were already picked, such as 'C7'
+const [limitSeat, setLimitSeat] = useState(null)
 
   function getStatus(id) {
     if (soldSeats.includes(id)) return 'sold'
     if (picked.includes(id)) return 'picked'
+    if (limitSeat === id) return 'limit'
     return 'free'
   }
 
   // Tap a free seat to pick it. Tap it again to undo.
   function toggleSeat(id) {
-    if (picked.includes(id)) {
-      setPicked(picked.filter((seat) => seat !== id))
-    } else {
-      setPicked([...picked, id])
-    }
+  if (picked.includes(id)) {
+    setPicked(picked.filter((seat) => seat !== id))
+    setLimitSeat(null)
+  } else if (picked.length === 6) {
+    setLimitSeat(id)
+  } else {
+    setPicked([...picked, id])
   }
-
+}
+let total = 0
+const prices = []
+for (const tier of tiers) {
+  const count = picked.filter((seat) => tier.rows.includes(seat[0])).length
+  total = total + count * tier.price
+  if (count > 0) prices.push(`${count} × ₹${tier.price}`)
+}
   return (
     <div className="page">
       <header className="header">
@@ -91,13 +103,30 @@ function App() {
       {/* The words and prices below are typed in by hand for now.
           On Wednesday I replace them with values worked out from picked. */}
       <footer className="bar">
-        <p className="bar-seats">
-          <strong>2 seats</strong>, B4, B5
-        </p>
-        <p className="bar-prices">2 × ₹240</p>
+      <div role="status">
+  {limitSeat && (
+    <p className="message">
+      You've picked 6 seats, the most you can book at once. Remove one to add {limitSeat}.
+    </p>
+  )}
+</div>
+        {picked.length === 0 ? (
+  <>
+    <p className="bar-seats">Pick a seat to start</p>
+    <p className="bar-prices">You can book up to 6 seats</p>
+  </>
+) : (
+  <>
+    <p className="bar-seats">
+      <strong>{picked.length} {picked.length === 1 ? "seat" : "seats"}</strong>, {picked.join(", ")}
+    </p>
+    <p className="bar-prices">{prices.join(" + ")}</p>
+  </>
+)}
         <div className="bar-pay">
-          <p className="total">₹480</p>
-          <button type="button" className="pay-button">
+          <p className="total">₹{total.toLocaleString("en-IN")}</p>
+          <button type="button" className="pay-button"
+          disabled={picked.length === 0}>
             Pay
           </button>
         </div>
@@ -107,3 +136,4 @@ function App() {
 }
 
 export default App
+

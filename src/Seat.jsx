@@ -13,6 +13,12 @@ function Seat({ id, number, tier, price, status, onTap }) {
       aria-label={`Seat ${id}, ${tier}, ₹${price}, ${status}`}
     >
       {status === 'free' && <span className="nudge">{number}</span>}
+      {status === 'limit' && (
+  <>
+    <span className="limit-tag">Limit</span>
+    <span className="nudge">{number}</span>
+  </>
+)}
       {status === 'picked' && (
         <>
           <TickIcon />
